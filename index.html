@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English 1 Cumulative Mock Final Exam</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --correct: #22c55e;
+      --wrong: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 760px;
+      width: 100%;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    h1 { font-size: 1.4rem; margin: 0; }
+    .stats { font-size: 0.95rem; color: var(--muted); }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    button.option {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.option:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #172554;
+    }
+    button.option.correct {
+      border-color: var(--correct);
+      background: rgba(34, 197, 94, 0.15);
+    }
+    button.option.wrong {
+      border-color: var(--wrong);
+      background: rgba(239, 68, 68, 0.15);
+    }
+    button.option:disabled { cursor: default; }
+    .rationale {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.1);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>English 1 Mock Final Exam</h1>
+      <div class="stats" id="stats">Question 1 of 1 | Score: 0</div>
+    </header>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+    <div class="card" id="quiz-card">
+      <span class="tag" id="q-tag">Section</span>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="rationale" id="rationale"></div>
+      <div class="controls">
+        <button class="btn secondary" id="prev-btn" onclick="prevQuestion()">Previous</button>
+        <button class="btn" id="next-btn" onclick="nextQuestion()">Next Question</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Add or paste up to 150 question objects into this array:
+    const questions = [
+    // ================= BATCH 1: PERSEPOLIS (Q1–Q50) =================
+    {
+        tag: "Persepolis — The Veil",
+        q: "In the opening chapter 'The Veil,' what major educational change happens in Iran in 1980?",
+        options: [
+          "Bilingual schools are closed and boys and girls are separated",
+          "All high schools are permanently shut down",
+          "Students are required to study Russian instead of French",
+          "Only boys are allowed to attend school past age ten"
+        ],
+        answer: 0,
+        explanation: "The Islamic regime shuts down bilingual schools as symbols of Western decadence and enforces gender segregation and the veil."
+      },
+      {
+        tag: "Persepolis — The Veil",
+        q: "Before the 1979 Revolution, what personal goal did six-year-old Marji want to achieve when she grew up?",
+        options: [
+          "To become the last prophet",
+          "To become a fighter pilot",
+          "To rule Iran as Empress",
+          "To move to Vienna as a scientist"
+        ],
+        answer: 0,
+        explanation: "Young Marji wanted to be the last prophet so she could create rules that prevented her grandmother's knees from aching and ended poverty."
+      },
+      {
+        tag: "Persepolis — The Veil",
+        q: "How do Marji and her classmates initially react to wearing the veil on the playground?",
+        options: [
+          "They don't understand why they wear it and play with it like a jump rope and monster mask",
+          "They immediately organize a silent protest",
+          "They burn their veils in the schoolyard",
+          "They refuse to leave their classrooms"
+        ],
+        answer: 0,
+        explanation: "Because they are young children and do not understand the political meaning behind the veil, they treat it as a toy."
+      },
+      {
+        tag: "Persepolis — The Bicycle",
+        q: "In 'The Bicycle,' why does Marji compare the Iranian Revolution to a bicycle?",
+        options: [
+          "Because once it stops moving forward, it falls over",
+          "Because only wealthy people can afford to ride it",
+          "Because it requires two leaders to steer",
+          "Because it always returns to where it started"
+        ],
+        answer: 0,
+        explanation: "A revolution must keep progressing and moving forward, or else it collapses."
+      },
+      {
+        tag: "Persepolis — The Bicycle",
+        q: "What tragedy in 'The Bicycle' kills 400 people and sparks massive demonstrations against the Shah?",
+        options: [
+          "The Rex Cinema fire, where doors were locked from the outside",
+          "A train crash outside Tehran",
+          "An earthquake in southern Iran",
+          "A bombing at Tehran University"
+        ],
+        answer: 0,
+        explanation: "Soldiers blocked the doors of the Rex Cinema while it burned, preventing anyone from escaping."
+      },
+      {
+        tag: "Persepolis — The Water Cell",
+        q: "Who was Marji's maternal great-grandfather?",
+        options: [
+          "The last emperor of the Qajar dynasty",
+          "Reza Shah's chief military advisor",
+          "A communist revolutionary in Moscow",
+          "The founder of the Islamic Republic"
+        ],
+        answer: 0,
+        explanation: "Reza Shah overthrew Marji's maternal great-grandfather, the last Qajar emperor, and confiscated the family's wealth."
+      },
+      {
+        tag: "Persepolis — The Water Cell",
+        q: "How was Marji's maternal grandfather frequently tortured when imprisoned by Reza Shah?",
+        options: [
+          "He was placed in a cell filled with water for hours",
+          "He was forced to walk barefoot in snow",
+          "He was kept in complete darkness for years",
+          "He was deprived of food for weeks"
+        ],
+        answer: 0,
+        explanation: "Because he became a communist prime minister, Reza Shah repeatedly imprisoned him in a water-filled cell, ruining his health."
+      },
+      {
+        tag: "Persepolis — The Water Cell",
+        q: "Which bearded philosopher does young Marji imagine looks identical to God?",
+        options: [
+          "Karl Marx",
+          "Fidel Castro",
+          "Che Guevara",
+          "Leon Trotsky"
+        ],
+        answer: 0,
+        explanation: "Marji notices Karl Marx's white beard and curly hair match her mental picture of God."
+      },
+      {
+        tag: "Persepolis — Persepolis",
+        q: "In Chapter 4 ('Persepolis'), what does Marji's grandmother tell her about life under Reza Shah?",
+        options: [
+          "They were so poor they often ate only bread and boiled water",
+          "They lived in a palace with dozens of servants",
+          "They fled to Europe during his entire rule",
+          "They supported Reza Shah's modernization laws"
+        ],
+        answer: 0,
+        explanation: "Reza Shah seized everything from the Qajar family, leaving Marji's grandmother and grandfather in extreme poverty."
+      },
+      {
+        tag: "Persepolis — The Letter",
+        q: "Why does Marji write love letters for her maid, Mehri, in 'The Letter'?",
+        options: [
+          "Because Mehri does not know how to read or write",
+          "Because Mehri's hands are injured",
+          "Because Marji wants to trick the neighbor's son",
+          "Because Mehri is too shy to speak English"
+        ],
+        answer: 0,
+        explanation: "Mehri started working as a maid at age eight and never had the chance to attend school."
+      },
+      {
+        tag: "Persepolis — The Letter",
+        q: "Why does Eby end the romance between Mehri and the neighbor's son, Hossein?",
+        options: [
+          "Because in Iran's social class system, a maid cannot marry a boy from a higher social class",
+          "Because Hossein is moving to the United States",
+          "Because Mehri is older than Eby",
+          "Because Hossein's father works for SAVAK"
+        ],
+        answer: 0,
+        explanation: "This reveals the hypocrisy of Marji's progressive parents, who protest for equality in the streets yet enforce class boundaries at home."
+      },
+      {
+        tag: "Persepolis — The Letter",
+        q: "What happened on 'Black Friday,' the protest Mehri and Marji secretly attended?",
+        options: [
+          "Government soldiers opened fire and massacred hundreds of demonstrators",
+          "The Shah resigned and boarded a plane to Egypt",
+          "Iraqi planes bombed Tehran for the first time",
+          "Students took over the American embassy"
+        ],
+        answer: 0,
+        explanation: "Black Friday was a turning point in the revolution; Marji's mother slapped them both when she realized how close they came to dying."
+      },
+      {
+        tag: "Persepolis — The Party",
+        q: "In 'The Party,' what does Marji's teacher tell students to do after the Shah leaves Iran?",
+        options: [
+          "Tear the Shah's photograph out of their schoolbooks",
+          "Write an essay praising the Shah's leadership",
+          "Memorize the new national anthem",
+          "Burn all their history textbooks"
+        ],
+        answer: 0,
+        explanation: "Ironically, the same teacher had previously told the class that God personally chose the Shah."
+      },
+      {
+        tag: "Persepolis — The Party",
+        q: "What advice does Marji's grandmother give her when Marji wants to forgive her classmate Ramin?",
+        options: [
+          "Forgive him, because his father's crimes are not Ramin's fault",
+          "Never speak to Ramin's family again",
+          "Report Ramin's father to the revolutionary guards",
+          "Tell the whole school what Ramin's father did"
+        ],
+        answer: 0,
+        explanation: "Marji's grandmother teaches her to distinguish between the sins of parents and the innocence of children."
+      },
+      {
+        tag: "Persepolis — The Heroes",
+        q: "Who are Siamak and Mohsen in 'The Heroes'?",
+        options: [
+          "Freed political prisoners who survived years of torture under the Shah",
+          "Two cousins who died fighting in the Iran-Iraq War",
+          "Fundamentalist leaders who closed the universities",
+          "Pilots who bombed Baghdad"
+        ],
+        answer: 0,
+        explanation: "Siamak (a journalist) and Mohsen (a revolutionary) visit Marji's home after the revolution and recount the tortures they endured."
+      },
+      {
+        tag: "Persepolis — The Heroes",
+        q: "Why does Marji initially stop playing with her friend Ramin?",
+        options: [
+          "She learns Ramin's father was in the SAVAK secret police and killed people",
+          "Ramin steals Marji's comic books",
+          "Ramin supports the Iraqi invasion",
+          "Ramin mocks Marji's Uncle Anoosh"
+        ],
+        answer: 0,
+        explanation: "Marji wants to punish Ramin for his father's crimes until her mother and grandmother remind her that Ramin is innocent."
+      },
+      {
+        tag: "Persepolis — Moscow",
+        q: "Why did Uncle Anoosh flee to the USSR in his youth?",
+        options: [
+          "He helped his uncle Fereydoon declare independence for Iranian Azerbaijan and was hunted by the Shah",
+          "He wanted to study medicine in Moscow",
+          "He was exiled by the Islamic Republic",
+          "He deserted the Iranian army during World War II"
+        ],
+        answer: 0,
+        explanation: "After Fereydoon was executed, Anoosh escaped to the Soviet Union, earned a doctorate, and later snuck back into Iran."
+      },
+      {
+        tag: "Persepolis — Moscow",
+        q: "What small gift does Uncle Anoosh carve out of bread for Marji?",
+        options: [
+          "A swan",
+          "A dove",
+          "A crown",
+          "A horse"
+        ],
+        answer: 0,
+        explanation: "Anoosh gives Marji a bread swan he sculpted in prison so she will always remember him and their family history."
+      },
+      {
+        tag: "Persepolis — The Sheep",
+        q: "Why is Chapter 9 titled 'The Sheep'?",
+        options: [
+          "Siamak escapes Iran hidden among a flock of sheep, and Iranians are compared to sheep blindly following rulers",
+          "Marji's family moves to a sheep farm in northern Iran",
+          "The government bans wool clothing",
+          "Anoosh tells a fable about a shepherd"
+        ],
+        answer: 0,
+        explanation: "Satrapi uses the literal escape of Siamak alongside a metaphor for citizens who passively follow authoritarian regimes."
+      },
+      {
+        tag: "Persepolis — The Sheep",
+        q: "What tragic fate befalls Mohsen and Uncle Anoosh in 'The Sheep'?",
+        options: [
+          "Mohsen is drowned in his bathtub and Anoosh is executed as a Russian spy",
+          "Both escape safely to Austria",
+          "Both are killed in an Iraqi air raid",
+          "Mohsen is exiled to Turkey and Anoosh becomes a minister"
+        ],
+        answer: 0,
+        explanation: "The new Islamic Republic turns against former revolutionaries, executing Anoosh after allowing only Marji to visit him."
+      },
+      {
+        tag: "Persepolis — The Sheep",
+        q: "How does nine-year-old Marji react right after learning that Uncle Anoosh has been executed?",
+        options: [
+          "She yells at God to leave her room and never come back",
+          "She decides to join the revolutionary guards",
+          "She runs away from home to Turkey",
+          "She burns all her books"
+        ],
+        answer: 0,
+        explanation: "Anoosh's execution shatters Marji's childhood faith, marking the end of her dream of becoming a prophet."
+      },
+      {
+        tag: "Persepolis — The Trip",
+        q: "In 'The Trip,' what happens to Marji's mother, Taji, when she walks outside without a veil?",
+        options: [
+          "Two bearded fundamentalist men insult her and threaten her with rape and violence",
+          "She is arrested and held in prison for a month",
+          "Neighbors applaud her bravery",
+          "She is fined by a traffic officer"
+        ],
+        answer: 0,
+        explanation: "The incident terrifies Taji, causing her to wear dark glasses and stay in bed for days."
+      },
+      {
+        tag: "Persepolis — The Trip",
+        q: "What major international conflict begins at the end of 'The Trip'?",
+        options: [
+          "Iraq invades Iran, starting the eight-year Iran-Iraq War",
+          "The Soviet Union invades Tehran",
+          "Iran declares war on Turkey",
+          "The United States bombs southern Iran"
+        ],
+        answer: 0,
+        explanation: "Saddam Hussein's Iraq attacks Iran in September 1980, shifting the country's focus from internal revolution to war."
+      },
+      {
+        tag: "Persepolis — The F-14s",
+        q: "How does Iran manage to launch an air strike on Baghdad in 'The F-14s'?",
+        options: [
+          "The regime releases imprisoned Iranian fighter pilots on the condition that they bomb Baghdad",
+          "They hire foreign mercenaries from Europe",
+          "They buy new jets from the Soviet Union",
+          "High school students are trained to fly"
+        ],
+        answer: 0,
+        explanation: "Most skilled pilots had been imprisoned after the revolution, so they were freed only to fly dangerous bombing missions."
+      },
+      {
+        tag: "Persepolis — The F-14s",
+        q: "Why does Marji's classmate Pardisse feel conflicted about her father's death?",
+        options: [
+          "He died bombing Baghdad as a national hero, yet Pardisse wishes he were still alive instead of a martyr",
+          "She thinks he was a coward for surrendering",
+          "She never knew her father was a pilot",
+          "Her family receives no recognition from the school"
+        ],
+        answer: 0,
+        explanation: "When Marji tries to comfort her by saying her father is a hero, Pardisse replies that she wishes he were alive."
+      },
+      {
+        tag: "Persepolis — The Jewels",
+        q: "Who is Mali in 'The Jewels'?",
+        options: [
+          "Taji's wealthy friend from southern Iran whose home was bombed, forcing her family to flee to Tehran",
+          "Marji's strict school principal",
+          "Uncle Taher's wife",
+          "A female Guardian of the Revolution"
+        ],
+        answer: 0,
+        explanation: "Mali's family loses all their wealth and is treated poorly by locals in Tehran who call refugees 'whores.'"
+      },
+      {
+        tag: "Persepolis — The Key",
+        q: "What are the plastic keys distributed to poor young boys at school in 'The Key'?",
+        options: [
+          "Keys they are told will unlock the gates to paradise if they die clearing minefields",
+          "Keys to bomb shelters across Tehran",
+          "Keys to locked food pantries",
+          "Keys to their school lockers"
+        ],
+        answer: 0,
+        explanation: "The regime manipulates poor families and boys—like Mrs. Nasrine's son—into walking across minefields as human minesweepers."
+      },
+      {
+        tag: "Persepolis — The Key",
+        q: "How does Satrapi use visual juxtaposition on the famous two-panel page in 'The Key'?",
+        options: [
+          "She places poor boys exploding on minefields right above Marji and her friends dancing at a party",
+          "She draws the Shah and Ayatollah Khomeini shaking hands",
+          "She contrasts Tehran with snow-covered Moscow",
+          "She shows Marji's mother crying next to Marji laughing at school"
+        ],
+        answer: 0,
+        explanation: "The stark visual contrast highlights class inequality: working-class boys die in war while middle-class teens attend secret parties."
+      },
+      {
+        tag: "Persepolis — The Wine",
+        q: "In 'The Wine,' how do Taji and Marji's grandmother avoid arrest when the Guardians of the Revolution search their apartment?",
+        options: [
+          "They frantically pour all of Eby's homemade wine down the toilet while Marji distracts the guards",
+          "They hide the bottles inside the piano",
+          "They bribe the guards with gold jewelry",
+          "They claim the wine is grape juice for medicine"
+        ],
+        answer: 0,
+        explanation: "Because alcohol is strictly forbidden, getting caught with homemade wine would mean arrest and whipping."
+      },
+      {
+        tag: "Persepolis — The Cigarette",
+        q: "In 'The Cigarette,' what does smoking a stolen cigarette in the basement symbolize for Marji?",
+        options: [
+          "Her rebellion against her mother's authority and her farewell to childhood",
+          "Her desire to fit in with the Guardians of the Revolution",
+          "Her plan to run away to Baghdad",
+          "Her loyalty to the Shah"
+        ],
+        answer: 0,
+        explanation: "Even though the cigarette tastes awful, Marji finishes it as a symbolic rite of passage into adulthood."
+      },
+      {
+        tag: "Persepolis — The Passport",
+        q: "In 'The Passport,' why does Uncle Taher need to travel to England?",
+        options: [
+          "He suffered a third heart attack and needs open-heart surgery unavailable in Iran",
+          "He wants to attend Marji's graduation",
+          "He is fleeing political persecution for writing newspapers",
+          "He is visiting his son in Moscow"
+        ],
+        answer: 0,
+        explanation: "Closed borders prevent Taher from leaving legally, and he dies in the hospital on the very day his forged passport is finished."
+      },
+      {
+        tag: "Persepolis — The Passport",
+        q: "Who is Niloufar in 'The Passport' and 'The Dowry'?",
+        options: [
+          "A young communist hiding in Khosro's basement who is spotted, arrested, and executed",
+          "Marji's cousin who lives in Vienna",
+          "Mehri's younger sister",
+          "A teacher who helps Marji forge a passport"
+        ],
+        answer: 0,
+        explanation: "Niloufar is executed by the regime, which later serves as a terrifying warning to Taji about what could happen to outspoken Marji."
+      },
+      {
+        tag: "Persepolis — Kim Wilde",
+        q: "How do Eby and Taji smuggle the Iron Maiden and Kim Wilde posters back from Turkey in 'Kim Wilde'?",
+        options: [
+          "They unstitch the lining of Eby's coat, hide the posters inside, and sew it back up",
+          "They roll them inside a carpet",
+          "They mail them to Grandma's address",
+          "They hide them under false bottoms in their suitcases"
+        ],
+        answer: 0,
+        explanation: "Western music and fashion are banned as 'decadent,' so Eby wears the posters hidden inside his coat lining through customs."
+      },
+      {
+        tag: "Persepolis — Kim Wilde",
+        q: "How does Marji escape arrest when female Guardians of the Revolution stop her on Gandhi Avenue for wearing Nike shoes and a denim jacket?",
+        options: [
+          "She cries and lies that her cruel stepmother will burn her with a hot iron if she is taken to the committee",
+          "She sprints away into a crowded subway station",
+          "Her father arrives and shows a fake police badge",
+          "She hides inside a bakery until they leave"
+        ],
+        answer: 0,
+        explanation: "Marji's quick thinking and dramatic tears convince the guards to let her go with a warning."
+      },
+      {
+        tag: "Persepolis — The Shabbat",
+        q: "In 'The Shabbat,' how does Marji discover that her neighbor Neda Baba-Levy was killed in the Iraqi missile strike?",
+        options: [
+          "She recognizes Neda's turquoise bracelet on an arm sticking out of the rubble",
+          "She reads Neda's name in the evening newspaper",
+          "Neda's mother calls Marji's house from the hospital",
+          "She finds Neda's schoolbag in their own backyard"
+        ],
+        answer: 0,
+        explanation: "Because it was Saturday (the Jewish Sabbath), the Baba-Levy family was home when the Scud missile destroyed their house."
+      },
+      {
+        tag: "Persepolis — The Dowry",
+        q: "Why is Marji expelled from her school in 'The Dowry'?",
+        options: [
+          "She hits the principal after the principal knocks her down while trying to confiscate her jewelry",
+          "She refuses to attend morning prayers",
+          "She brings banned Western cassette tapes to class",
+          "She sprays anti-government graffiti on the wall"
+        ],
+        answer: 0,
+        explanation: "At her next school, Marji continues arguing publicly with a teacher about political prisoners, terrifying her parents."
+      },
+      {
+        tag: "Persepolis — The Dowry",
+        q: "What does the title 'The Dowry' refer to in the final chapter of Part 1?",
+        options: [
+          "The small sum of money sent to a virgin prisoner's family after a guard forcibly marries and executes her",
+          "The gold jewelry Taji packs in Marji's suitcase for Vienna",
+          "The money Hossein's family demands from Mehri",
+          "The bribe paid to get Uncle Taher's passport"
+        ],
+        answer: 0,
+        explanation: "Under the regime's interpretation of religious law, a virgin cannot be executed, so Niloufar is forced into marriage before her execution."
+      },
+      {
+        tag: "Persepolis — The Dowry",
+        q: "Why do Marji's parents decide to send fourteen-year-old Marji alone to Vienna, Austria?",
+        options: [
+          "They fear her outspoken rebellion will get her arrested and executed like Niloufar",
+          "They want her to become a professional musician",
+          "Their apartment in Tehran was destroyed by a missile",
+          "Eby has been offered an engineering job in Austria"
+        ],
+        answer: 0,
+        explanation: "Loving Marji enough to let her go, her parents send her to a French school in Vienna so she can live freely and safely."
+      },
+      {
+        tag: "Graphic Novel Terms",
+        q: "In a graphic novel like Persepolis, what is the 'gutter'?",
+        options: [
+          "The blank space between panels where the reader infers action and the passage of time",
+          "The box containing the narrator's voiceover text",
+          "A full-page illustration without any borders",
+          "The tail pointing from a speech bubble to a speaker"
+        ],
+        answer: 0,
+        explanation: "Readers mentally connect one panel to the next across the gutter—a process comics theorists call 'closure.'"
+      },
+      {
+        tag: "Graphic Novel Terms",
+        q: "Why did Marjane Satrapi draw Persepolis entirely in stark black and white?",
+        options: [
+          "To avoid glorifying violence and to reflect the stark moral contrasts of memory and war",
+          "Because color printing was illegal in France in 2000",
+          "Because she did not know how to use colored ink",
+          "To imitate 19th-century newspapers"
+        ],
+        answer: 0,
+        explanation: "Satrapi stated that scenes of violence in color look banal or Hollywood-like, whereas black and white gives them gravity."
+      },
+      {
+        tag: "Graphic Novel Terms",
+        q: "What is a 'splash page' in a graphic novel?",
+        options: [
+          "A large, often full-page illustration used for dramatic emphasis",
+          "A page filled with at least twelve tiny panels",
+          "The table of contents at the front of the book",
+          "A panel with no illustrations and only text"
+        ],
+        answer: 0,
+        explanation: "Splash pages slow down the reader and highlight pivotal emotional or historical moments."
+      },
+      {
+        tag: "Persepolis — Characters",
+        q: "Which character in Persepolis is Marji's cousin in the military who tells the family about young boys dying on minefields?",
+        options: [
+          "Shahab",
+          "Anoosh",
+          "Siamak",
+          "Ramin"
+        ],
+        answer: 0,
+        explanation: "Shahab returns on leave from the front lines and describes the horror of seeing uneducated rural boys sent into battle."
+      },
+      {
+        tag: "Persepolis — Characters",
+        q: "Who is Mrs. Nasrine in Persepolis?",
+        options: [
+          "Marji's family maid whose teenage son is given a plastic key to paradise at school",
+          "Marji's strict religion teacher",
+          "A neighbor killed in the Scud missile attack",
+          "Uncle Taher's sister"
+        ],
+        answer: 0,
+        explanation: "Mrs. Nasrine weeps when showing Taji the cheap plastic key given to her son at school."
+      },
+      {
+        tag: "Persepolis — Characters",
+        q: "Who is Fereydoon in Uncle Anoosh's life story?",
+        options: [
+          "Anoosh's uncle who declared Iranian Azerbaijan independent and was executed by the Shah",
+          "The prison guard who helped Anoosh escape",
+          "Marji's maternal great-grandfather",
+          "The pilot who bombed Baghdad"
+        ],
+        answer: 0,
+        explanation: "Fereydoon was a revolutionary hero whom Anoosh served as secretary before Fereydoon's arrest and execution."
+      },
+      {
+        tag: "Persepolis — Characters",
+        q: "Who was Reza Shah in Iranian history as depicted in Persepolis?",
+        options: [
+          "The first Pahlavi Shah who overthrew the Qajar dynasty and imprisoned Marji's grandfather",
+          "The religious leader who took power in 1979",
+          "The president of Iraq during the 1980 invasion",
+          "A communist writer exiled to Moscow"
+        ],
+        answer: 0,
+        explanation: "Reza Shah was an illiterate army officer backed by the British who seized power from the Qajars and ruled harshly before his son took over."
+      },
+      {
+        tag: "Persepolis — Themes",
+        q: "What does Marji's grandmother's advice—'Always keep your dignity and be true to yourself'—represent in the memoir?",
+        options: [
+          "A moral compass that guides Marji through political repression and personal exile",
+          "A warning never to leave Iran under any circumstances",
+          "An instruction to obey every rule set by school principals",
+          "A belief that social classes should never mix"
+        ],
+        answer: 0,
+        explanation: "Her grandmother's words anchor Marji's integrity even when she is forced to leave her family behind."
+      },
+      {
+        tag: "Persepolis — Visual Symbolism",
+        q: "In 'The Veil,' how does Satrapi visually represent Marji's split identity in the famous panel with the half-veil and gears/rulers?",
+        options: [
+          "Half of Marji wears the traditional veil while the other half has uncovered hair beside scientific and artistic symbols",
+          "Marji is drawn twice as tall as her classmates",
+          "Marji is shown fading into a completely black background",
+          "Marji is drawn wearing a military uniform"
+        ],
+        answer: 0,
+        explanation: "The split portrait visually captures Marji's inner tension between religious tradition and modern, progressive life."
+      },
+      {
+        tag: "Persepolis — Allusions",
+        q: "Why does young Marji read books about Fidel Castro, Che Guevara, and the Vietnamese revolutionaries?",
+        options: [
+          "She wants to understand revolution and stand in solidarity with oppressed people around the world",
+          "They are required reading for her religious studies class",
+          "She plans to move to Cuba with Uncle Anoosh",
+          "Her school principal assigns them as punishment"
+        ],
+        answer: 0,
+        explanation: "Marji educates herself on global revolutions to make sense of the political upheaval happening in Iran."
+      },
+      {
+        tag: "Persepolis — Characters",
+        q: "How do Marji's parents, Eby and Taji, differ from the fundamentalist regime?",
+        options: [
+          "They are secular, educated, progressive thinkers who value freedom and risk danger to protect Marji's spirit",
+          "They strongly support closing bilingual schools and banning Western music",
+          "They work as officials in the new government",
+          "They refuse to participate in any political discussions"
+        ],
+        answer: 0,
+        explanation: "Eby and Taji protest against the Shah, smuggle Western culture for Marji, and ultimately sacrifice their life together to send her to safety."
+      },
+      {
+        tag: "Persepolis — Plot & Structure",
+        q: "What genre classification best describes Persepolis?",
+        options: [
+          "An autobiographical graphic memoir",
+          "A historical fantasy novella",
+          "A third-person fictional biography",
+          "A collection of unrelated short stories"
+        ],
+        answer: 0,
+        explanation: "Marjane Satrapi recounts her own true childhood and adolescence during the Iranian Revolution in comics form."
+      },
+      // ================= BATCH 2: SHORT STORIES (Q51–Q100) =================
+      {
+        tag: "The Scarlet Ibis",
+        q: "Where and when does James Hurst's 'The Scarlet Ibis' take place?",
+        options: [
+          "A coastal farm in North Carolina during World War I (1910s)",
+          "A suburban neighborhood in Connecticut in the 1990s",
+          "A rural plantation in Georgia during the 1960s",
+          "A dystopian American city in the year 2081"
+        ],
+        answer: 0,
+        explanation: "The story is set in rural North Carolina near Old Woman Swamp and Horsehead Landing around 1912–1918."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "What is Doodle's real given name at birth?",
+        options: [
+          "William Armstrong",
+          "James Hurst",
+          "Brently Mallard",
+          "Harrison Bergeron"
+        ],
+        answer: 0,
+        explanation: "The narrator renames him 'Doodle' because he thinks 'William Armstrong' sounds like a name only fit for a tombstone, and crawling backward makes him look like a doodlebug."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "What does the narrator show six-year-old Doodle in the barn loft?",
+        options: [
+          "The tiny mahogany coffin Daddy had built for Doodle when he was born",
+          "A map of the battlefields in France",
+          "A collection of rare tropical birds",
+          "Letters written by Aunt Nicey"
+        ],
+        answer: 0,
+        explanation: "The narrator cruelly forces Doodle to touch his own childhood coffin before Doodle will agree to come down from the loft."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "Why does the narrator initially decide to teach Doodle how to walk?",
+        options: [
+          "He is embarrassed by having a disabled brother and wants someone who can run, swim, and box with him",
+          "The family doctor orders daily physical therapy",
+          "Doodle begs every day to walk to school alone",
+          "Aunt Nicey promises to reward the narrator with money"
+        ],
+        answer: 0,
+        explanation: "The narrator later admits that teaching Doodle to walk was driven by his own selfish pride rather than pure love."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "Where does the narrator secretly take Doodle to teach him how to walk?",
+        options: [
+          "Old Woman Swamp",
+          "Horsehead Landing",
+          "The barn loft",
+          "The front porch"
+        ],
+        answer: 0,
+        explanation: "At Old Woman Swamp, Doodle finally stands and walks on his own, allowing them to surprise the family on Doodle's sixth birthday."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "What does the scarlet ibis symbolize in the story?",
+        options: [
+          "Doodle—both are rare, fragile beings blown far from where they belong who die from exhaustion",
+          "The narrator's physical strength and athletic trophies",
+          "The destructive power of World War I",
+          "Aunt Nicey's religious faith"
+        ],
+        answer: 0,
+        explanation: "Just like the exotic ibis blown off course by a storm into North Carolina, Doodle is fragile, unique, and pushed beyond his physical limits."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "What superstition does Aunt Nicey mention when the scarlet ibis falls dead in the yard?",
+        options: [
+          "Dead birds—especially red ones—are a sign of bad luck",
+          "Burying a bird brings seven years of good harvests",
+          "A red bird means a soldier is returning home safely",
+          "Touching a tropical bird cures heart conditions"
+        ],
+        answer: 0,
+        explanation: "Aunt Nicey's warning foreshadows the tragic death of Doodle under the red nightshade bush."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "What is the climax of 'The Scarlet Ibis'?",
+        options: [
+          "During a violent storm, the narrator runs ahead out of spite and leaves Doodle behind in the rain",
+          "Doodle takes his first steps at Old Woman Swamp",
+          "Daddy builds a mahogany coffin for baby Doodle",
+          "Doodle buries the scarlet ibis under the bleeding tree"
+        ],
+        answer: 0,
+        explanation: "Frustrated that Doodle hasn't met his training goals before school starts, the narrator abandons him in the storm, directly causing Doodle's fatal collapse."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "Who is the protagonist and primary antagonist in 'The Scarlet Ibis'?",
+        options: [
+          "The narrator (Brother) vs. his own pride",
+          "Doodle vs. Aunt Nicey",
+          "Daddy vs. the family doctor",
+          "The narrator vs. the school principal"
+        ],
+        answer: 0,
+        explanation: "The central conflict is internal (Man vs. Self), as the narrator battles his own pride and shame."
+      },
+      {
+        tag: "The Scarlet Ibis",
+        q: "What is the central theme of James Hurst's 'The Scarlet Ibis'?",
+        options: [
+          "Pride is a double-edged force that can inspire achievement yet destroy the ones we love",
+          "Physical strength is the only measure of a person's worth",
+          "Children should never play near swamps or rivers",
+          "Family traditions should always be preserved in museums"
+        ],
+        answer: 0,
+        explanation: "The narrator explicitly reflects that pride is 'a wonderful, terrible thing, a seed that bears two vines, life and death.'"
+      },
+      {
+        tag: "Everyday Use",
+        q: "How does Mama describe herself in the opening of Alice Walker's 'Everyday Use'?",
+        options: [
+          "A large, big-boned woman with rough, man-working hands capable of hard farm labor",
+          "A slender, college-educated woman who loves wearing bright African dresses",
+          "A shy, scarred young woman who avoids eye contact",
+          "A wealthy city dweller visiting the country for the weekend"
+        ],
+        answer: 0,
+        explanation: "Mama contrasts her realistic, rugged self with the glamorous television-version mother Dee wishes she had."
+      },
+      {
+        tag: "Everyday Use",
+        q: "How did Maggie get the burn scars on her arms and legs?",
+        options: [
+          "In a house fire that burned down their previous home ten or twelve years earlier",
+          "While cooking over an open campfire",
+          "In a car accident with Dee",
+          "While working in a factory"
+        ],
+        answer: 0,
+        explanation: "While Maggie was badly burned and traumatized by the fire, Dee stood outside watching with a look of concentration rather than grief."
+      },
+      {
+        tag: "Everyday Use",
+        q: "Why does Dee announce that she has changed her name to 'Wangero Leewanika Kemanjo'?",
+        options: [
+          "She claims she can no longer bear a name given by people who oppressed her ancestors",
+          "She is hiding from debt collectors in the city",
+          "Mama asked her to pick an African name",
+          "She married a man named Wangero"
+        ],
+        answer: 0,
+        explanation: "Ironically, Dee was actually named after her own Aunt Dicie and Grandma Dee—erasing her real family lineage while claiming to celebrate heritage."
+      },
+      {
+        tag: "Everyday Use",
+        q: "What does Dee plan to do with the top and dasher of the family's hand-carved butter churn?",
+        options: [
+          "Use the dasher as a centerpiece on her dining table",
+          "Churn fresh butter every morning",
+          "Sell it to an antique dealer",
+          "Give it to Maggie as a wedding gift"
+        ],
+        answer: 0,
+        explanation: "Dee treats practical family tools—whittled by Uncle Buddy and worn smooth by Aunt Dee—as decorative art objects."
+      },
+      {
+        tag: "Everyday Use",
+        q: "Why does Dee argue that Maggie should NOT get the two handmade quilts?",
+        options: [
+          "Dee claims Maggie is backward and would ruin them by putting them to 'everyday use'",
+          "Dee says she paid for the fabric herself",
+          "Maggie told Dee she dislikes the patterns",
+          "Grandma Dee left a written note giving them to Dee"
+        ],
+        answer: 0,
+        explanation: "Dee wants to hang the quilts on her wall, whereas Maggie knows how to quilt and remembers the relatives who stitched them."
+      },
+      {
+        tag: "Everyday Use",
+        q: "What is the climax of 'Everyday Use'?",
+        options: [
+          "Mama snatches the quilts out of Dee's hands and drops them into Maggie's lap",
+          "Dee arrives in a bright yellow and orange dress with Hakim-a-barber",
+          "Mama and Maggie sweep the dirt yard before Dee's arrival",
+          "Dee takes Polaroid pictures of the house and cows"
+        ],
+        answer: 0,
+        explanation: "For the first time in her life, Mama stands up to Dee's bullying and affirms Maggie's quiet dignity."
+      },
+      {
+        tag: "Everyday Use",
+        q: "How does Maggie react right before Mama snatches the quilts back from Dee?",
+        options: [
+          "Maggie says Dee can have them because Maggie can remember Grandma Dee without the quilts",
+          "Maggie yells at Dee and locks the bedroom door",
+          "Maggie threatens to burn the quilts",
+          "Maggie cries and runs into the woods"
+        ],
+        answer: 0,
+        explanation: "Maggie's selfless willingness to give them up proves she carries family heritage in her heart rather than in objects."
+      },
+      {
+        tag: "Everyday Use",
+        q: "What is the central theme of Alice Walker's 'Everyday Use'?",
+        options: [
+          "True heritage is lived and passed down through love and daily memory, not displayed as a trendy artifact",
+          "Higher education always ruins family relationships",
+          "Handmade items should be locked away so they never wear out",
+          "Changing one's name is the best way to honor ancestors"
+        ],
+        answer: 0,
+        explanation: "Walker contrasts Dee's superficial, museum-style view of culture with Mama and Maggie's living family connection."
+      },
+      {
+        tag: "Everyday Use",
+        q: "What does the title 'Everyday Use' signify?",
+        options: [
+          "The value of keeping family history alive through practical, daily connection rather than distant admiration",
+          "The boring routine of farm chores",
+          "A brand of household cleaning products",
+          "The importance of buying modern furniture"
+        ],
+        answer: 0,
+        explanation: "Using the quilts every day wears them out physically, yet keeps the love and craft of past generations alive."
+      },
+      {
+        tag: "Everyday Use",
+        q: "How does 'Everyday Use' end in the resolution?",
+        options: [
+          "Dee drives away angry, while Mama and Maggie sit peacefully on the porch enjoying snuff together",
+          "Dee apologizes and stays to help Maggie sew a new quilt",
+          "Mama decides to move to the city with Dee",
+          "Maggie packs her bags and leaves with Hakim-a-barber"
+        ],
+        answer: 0,
+        explanation: "After Dee leaves, Mama and Maggie share a calm, contented moment together on the porch."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "What magical ability does Jack's mother possess in Ken Liu's 'The Paper Menagerie'?",
+        options: [
+          "She breathes life into origami animals folded out of wrapping paper",
+          "She can read people's minds when they touch paper",
+          "She can travel back in time through old photographs",
+          "She can speak every language fluently without studying"
+        ],
+        answer: 0,
+        explanation: "Using a family tradition from Sigulu village, she breathes her own breath ('qi') into paper animals so they move and play like real pets."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "What is the name of Jack's favorite origami animal, and what animal is it?",
+        options: [
+          "Laohu, a tiger",
+          "Long, a dragon",
+          "Houzi, a monkey",
+          "Tuzi, a rabbit"
+        ],
+        answer: 0,
+        explanation: "Laohu ('tiger' in Mandarin) is Jack's closest childhood companion and later carries his mother's hidden letter."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "What event causes young Jack to turn against his Chinese heritage and his mother's origami?",
+        options: [
+          "Neighbor boy Mark bullies him, breaks his origami tiger, and calls his toys 'cheap Chinese garbage'",
+          "His father forbids any Chinese traditions in the house",
+          "Laohu accidentally scratches Jack's face",
+          "His school principal confiscates his origami animals"
+        ],
+        answer: 0,
+        explanation: "Mark's racist mockery makes Jack ashamed of being biracial, leading him to demand English-only speech and American food."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "Where does Jack hide all of his mother's paper animals as he grows older?",
+        options: [
+          "In a shoebox stored in the attic",
+          "Inside a drawer in his college dorm",
+          "Underneath the floorboards of his bedroom",
+          "In a trash can behind the school"
+        ],
+        answer: 0,
+        explanation: "Shut away from his mother's breath and love, the origami animals go limp and lifeless inside the shoebox."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "What is the climax of 'The Paper Menagerie'?",
+        options: [
+          "Two years after his mother's death, Laohu comes back to life, unfolds himself, and reveals a hidden letter inside",
+          "Mark breaks Jack's Obi-Wan Kenobi action figure",
+          "Jack's parents meet through a catalog agency in Hong Kong",
+          "Jack graduates from college and moves to California"
+        ],
+        answer: 0,
+        explanation: "During Qingming (the Chinese festival honoring the dead), Laohu leaps into Jack's lap and unfolds to reveal his mother's final message."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "Why does Jack have to ask a stranger downtown to read his mother's letter?",
+        options: [
+          "Because Jack refused to learn how to read or speak Chinese as he grew up",
+          "Because the handwriting is too faded to read",
+          "Because Jack lost his glasses",
+          "Because the letter is written in secret code"
+        ],
+        answer: 0,
+        explanation: "Jack's childhood rejection of his mother's language creates a literal barrier that prevents him from reading her words alone."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "What tragic history from China does Jack's mother reveal in her letter?",
+        options: [
+          "Her parents died during the Cultural Revolution, leaving her an orphan sold into domestic servitude before fleeing to Hong Kong",
+          "She was a wealthy movie star who gave up fame to move to America",
+          "She worked as a university professor in Beijing",
+          "She was separated from her twin sister during a flood"
+        ],
+        answer: 0,
+        explanation: "Knowing she had no family left in the world, she agreed to marry Jack's American father so she could build a new family."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "What does the Chinese character 'ai'—written repeatedly on the letter—mean?",
+        options: [
+          "Love",
+          "Sorrow",
+          "Forgiveness",
+          "Paper"
+        ],
+        answer: 0,
+        explanation: "Even when Jack refused to speak to her, his mother poured her unconditional love ('ai') into the paper."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "Which literary genre best describes 'The Paper Menagerie'?",
+        options: [
+          "Magical realism",
+          "Historical nonfiction",
+          "Dystopian science fiction",
+          "Satirical comedy"
+        ],
+        answer: 0,
+        explanation: "Ken Liu blends a realistic modern immigrant family story with living origami animals treated as a quiet, intimate magic."
+      },
+      {
+        tag: "The Paper Menagerie",
+        q: "What is the central theme of 'The Paper Menagerie'?",
+        options: [
+          "Rejecting your cultural identity to fit in can wound the people who love you most, though love and memory can endure",
+          "Origami is the hardest art form to master",
+          "Children should always move far away from their parents for college",
+          "Language barriers can never be overcome"
+        ],
+        answer: 0,
+        explanation: "Jack realizes too late how deeply his assimilation hurt his mother, and refolding Laohu symbolizes reclaiming his heritage and her love."
+      },
+      {
+        tag: "The Story of an Hour",
+        q: "Why are Josephine and Richards especially gentle when telling Louise Mallard about her husband's death?",
+        options: [
+          "Louise suffers from a serious heart condition that could be fatal if she receives a sudden shock",
+          "Louise is recovering from a broken leg",
+          "Louise does not speak English well",
+          "Richards is afraid Louise will blame him for the train crash"
+        ],
+        answer: 0,
+        explanation: "Kate Chopin introduces Louise's 'heart trouble' in the very first sentence, foreshadowing the ending."
+      },
+      {
+        tag: "The Story of an Hour",
+        q: "How is Brently Mallard reportedly killed in the newspaper telegram?",
+        options: [
+          "In a railroad disaster, with his name at the top of the list of 'killed'",
+          "In a shipwreck while traveling to Europe",
+          "In a factory fire downtown",
+          "In a carriage accident during a storm"
+        ],
+        answer: 0,
+        explanation: "Richards sees the report at the newspaper office and rushes over before a less careful messenger can tell Louise."
+      },
+      {
+        tag: "The Story of an Hour",
+        q: "What does Louise see and hear outside her open bedroom window after locking herself inside?",
+        options: [
+          "Trees bursting with new spring life, rain-scented air, twittering sparrows, and patches of blue sky",
+          "A dark thunderstorm knocking down oak trees",
+          "A funeral procession passing down the street",
+          "Snowflakes falling on a frozen garden"
+        ],
+        answer: 0,
+        explanation: "The spring imagery outside symbolizes rebirth, renewal, and the new independent life opening up for Louise."
+      },
+      {
+        tag: "The Story of an Hour",
+        q: "What unexpected realization creeps over Louise as she sits alone in her armchair?",
+        options: [
+          "A thrilling sense of freedom—'Free! Body and soul free!'—now that she will live only for herself",
+          "Anger that Brently left her without enough money",
+          "Guilt that she never traveled with him on the train",
+          "Fear of living alone in a big house"
+        ],
+        answer: 0,
+        explanation: "Even though Brently had been kind and loved her, Louise realizes that in 19th-century marriage, no one has the right to impose their will on another."
+      },
+      {
+        tag: "The Story of an Hour",
+        q: "What is the climax of Kate Chopin's 'The Story of an Hour'?",
+        options: [
+          "Louise walks downstairs feeling triumphant just as Brently Mallard unlocks the front door alive",
+          "Richards reads the telegram at the newspaper office",
+          "Josephine begs Louise through the keyhole to open the bedroom door",
+          "Louise weeps in her sister's arms"
+        ],
+        answer: 0,
+        explanation: "Brently had been far from the scene of the accident and didn't even know one had occurred; his sudden return shatters Louise's newfound freedom."
+      },
+      {
+        tag: "The Story of an Hour",
+        q: "What type of irony is highlighted when the doctors declare that Louise died 'of the joy that kills'?",
+        options: [
+          "Dramatic irony",
+          "Verbal irony",
+          "Historical allusion",
+          "Foreshadowing"
+        ],
+        answer: 0,
+        explanation: "The reader knows Louise actually died from the devastating shock of losing her freedom, whereas the doctors and family believe she died of happiness."
+      },
+      {
+        tag: "The Story of an Hour",
+        q: "Why is the title 'The Story of an Hour' significant?",
+        options: [
+          "Louise's entire emotional awakening—from grief to euphoria to fatal shock—happens within sixty minutes",
+          "It takes exactly one hour for the train to reach the station",
+          "Josephine waits outside the door for one hour",
+          "The story was written in one hour"
+        ],
+        answer: 0,
+        explanation: "The compressed timeframe emphasizes how intense and brief Louise's taste of autonomy truly is."
+      },
+      {
+        tag: "The Story of an Hour",
+        q: "What is the central theme of 'The Story of an Hour'?",
+        options: [
+          "Traditional 19th-century marriage restricted women's independence and self-determination, even when husbands were kind",
+          "Heart disease can always be cured by fresh air",
+          "Newspapers frequently print inaccurate stories",
+          "Sisters should never leave each other alone"
+        ],
+        answer: 0,
+        explanation: "Chopin critiques the social institution of marriage itself, noting that a kind intention is no less a crime when it bends another person's will."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "In what year is Kurt Vonnegut's 'Harrison Bergeron' set?",
+        options: [
+          "2081",
+          "1984",
+          "2050",
+          "3001"
+        ],
+        answer: 0,
+        explanation: "By the year 2081, the 211th, 212th, and 213th Amendments to the Constitution have finally made everybody equal in every way."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "How does the government prevent George Bergeron from taking unfair advantage of his above-average intelligence?",
+        options: [
+          "He must wear a mental handicap radio in his ear that blasts loud noises every twenty seconds",
+          "He is forbidden from reading books or newspapers",
+          "He is locked in a quiet room every evening",
+          "He must take medicine that puts him to sleep"
+        ],
+        answer: 0,
+        explanation: "The transmitter is tuned to a government frequency that scatters George's thoughts whenever he tries to think deeply."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "Why does Hazel Bergeron wear NO physical or mental handicaps?",
+        options: [
+          "Because she has 'perfectly average' intelligence and cannot think about anything for very long",
+          "Because she bribed the Handicapper General",
+          "Because she is secretly a government agent",
+          "Because she is older than George"
+        ],
+        answer: 0,
+        explanation: "Hazel represents the baseline 'average' standard to which everyone else is dragged down."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "What physical handicaps is fourteen-year-old Harrison Bergeron forced to wear before escaping jail?",
+        options: [
+          "Three hundred pounds of scrap metal, thick wavy glasses, a red rubber nose, and black caps over his teeth",
+          "Only a small ear radio and a 10-pound bag",
+          "A heavy iron mask that covers his entire head",
+          "Wooden shoes that prevent him from walking"
+        ],
+        answer: 0,
+        explanation: "Because Harrison is a seven-foot-tall genius, athlete, and extraordinarily handsome, he carries heavier handicaps than anyone else."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "Who is the antagonist who enforces the equality laws in 'Harrison Bergeron'?",
+        options: [
+          "Diana Moon Glampers, the Handicapper General",
+          "Richards, the newspaper editor",
+          "Hakim-a-barber",
+          "Reza Shah"
+        ],
+        answer: 0,
+        explanation: "Diana Moon Glampers oversees the Handicapper General's agents and personally executes Harrison."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "What is the climax of 'Harrison Bergeron'?",
+        options: [
+          "Harrison tears off his handicaps on live TV, declares himself Emperor, and dances near the ceiling with a ballerina",
+          "George and Hazel sit on the sofa watching a handicapped ballet",
+          "A news announcer struggles to read a bulletin because of his speech impediment",
+          "George goes into the kitchen to get a can of beer"
+        ],
+        answer: 0,
+        explanation: "In a brief, breathtaking defiance of the law, Harrison and his Empress strip away their handicaps and defy gravity."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "What happens immediately after Harrison and the ballerina kiss near the studio ceiling?",
+        options: [
+          "Diana Moon Glampers enters with a double-barreled ten-gauge shotgun and shoots them both dead",
+          "The television cameras break and the broadcast ends",
+          "George rushes to the studio to rescue his son",
+          "The audience in the studio tears off their own handicaps"
+        ],
+        answer: 0,
+        explanation: "The Handicapper General brutally restores forced equality by killing them mid-air."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "How do George and Hazel react in the resolution right after watching their son get murdered on live TV?",
+        options: [
+          "Hazel cries without remembering why, and George's ear radio blasts a sound that erases his memory of the event",
+          "They immediately organize an armed rebellion",
+          "They pack their bags and flee the country",
+          "They call the police to report Diana Moon Glampers"
+        ],
+        answer: 0,
+        explanation: "Vonnegut shows how state-enforced distraction and intellectual suppression prevent citizens from even mourning or resisting tyranny."
+      },
+      {
+        tag: "Harrison Bergeron",
+        q: "What is the central theme of Kurt Vonnegut's 'Harrison Bergeron'?",
+        options: [
+          "Forcing total sameness through authoritarian control destroys individuality, excellence, and freedom",
+          "Equal opportunity under the law is impossible to achieve",
+          "Television broadcasts should be banned in the future",
+          "Athletic ability is more important than intelligence"
+        ],
+        answer: 0,
+        explanation: "Vonnegut satirizes the dangerous confusion between equal rights and forced identical outcomes."
+      },
+      {
+        tag: "Short Stories — Comparison",
+        q: "Which two short stories both feature a protagonist whose internal pride or shame directly harms a family member?",
+        options: [
+          "'The Scarlet Ibis' and 'The Paper Menagerie'",
+          "'Harrison Bergeron' and 'The Story of an Hour'",
+          "'Everyday Use' and 'Harrison Bergeron'",
+          "'The Story of an Hour' and 'The Scarlet Ibis'"
+        ],
+        answer: 0,
+        explanation: "Both Doodle's brother (driven by pride) and Jack (driven by cultural shame) push away a loved one and regret it only after they die."
+      },
+      {
+        tag: "Short Stories — Comparison",
+        q: "Which two short stories center on female protagonists asserting independence or authentic identity against expectations?",
+        options: [
+          "'Everyday Use' and 'The Story of an Hour'",
+          "'The Scarlet Ibis' and 'Harrison Bergeron'",
+          "'The Paper Menagerie' and 'The Scarlet Ibis'",
+          "'Harrison Bergeron' and 'The Paper Menagerie'"
+        ],
+        answer: 0,
+        explanation: "Mama stands up to Dee to define her family's real heritage, while Louise Mallard awakens to personal freedom outside 19th-century marriage."
+      },
+      {
+        tag: "Short Stories — Authors",
+        q: "Which author-to-story pairing is completely accurate?",
+        options: [
+          "Ken Liu — 'The Paper Menagerie'; Kate Chopin — 'The Story of an Hour'; Kurt Vonnegut — 'Harrison Bergeron'",
+          "Alice Walker — 'The Scarlet Ibis'; James Hurst — 'Everyday Use'; Ken Liu — 'Harrison Bergeron'",
+          "Kate Chopin — 'Everyday Use'; Kurt Vonnegut — 'The Story of an Hour'; James Hurst — 'The Paper Menagerie'",
+          "James Hurst — 'The Scarlet Ibis'; Alice Walker — 'The Story of an Hour'; Ken Liu — 'Everyday Use'"
+        ],
+        answer: 0,
+        explanation: "The five authors are James Hurst ('The Scarlet Ibis'), Alice Walker ('Everyday Use'), Ken Liu ('The Paper Menagerie'), Kate Chopin ('The Story of an Hour'), and Kurt Vonnegut ('Harrison Bergeron')."
+      },
+      {
+        tag: "Literary Terms",
+        q: "Which literary term refers to an extended fictional prose narrative that is longer than a short story but shorter than a full-length novel?",
+        options: [
+          "Novella",
+          "Memoir",
+          "Allegory",
+          "Sonnet"
+        ],
+        answer: 0,
+        explanation: "A novella sits between a short story and a novel in length and scope, whereas a memoir is nonfiction based on personal memories."
+      },
+      {
+        tag: "Literary Terms",
+        q: "Read the line below:\n\n'His heart was a locked iron safe that no one could open.'\n\nWhich figure of speech is used here?",
+        options: [
+          "Metaphor",
+          "Simile",
+          "Personification",
+          "Verbal irony"
+        ],
+        answer: 0,
+        explanation: "A metaphor directly equates two unlike things ('heart' and 'locked iron safe') without using 'like' or 'as.'"
+      },
+      {
+        tag: "Literary Terms",
+        q: "Read the line below:\n\n'The ancient floorboards groaned in protest beneath his heavy boots.'\n\nWhich literary device is demonstrated?",
+        options: [
+          "Personification",
+          "Simile",
+          "Dramatic irony",
+          "Allusion"
+        ],
+        answer: 0,
+        explanation: "Giving human actions or emotions ('groaned in protest') to inanimate floorboards is personification."
+      },
+      {
+        tag: "Literary Terms",
+        q: "Which type of irony occurs when a speaker says the opposite of what they actually mean (often as sarcasm)?",
+        options: [
+          "Verbal irony",
+          "Situational irony",
+          "Dramatic irony",
+          "Cosmic irony"
+        ],
+        answer: 0,
+        explanation: "Verbal irony relies on a contrast between the literal words spoken and the speaker's intended meaning."
+      },
+      {
+        tag: "Literary Terms",
+        q: "Which type of irony occurs when the outcome of a situation is the exact opposite of what the characters or readers expected?",
+        options: [
+          "Situational irony",
+          "Verbal irony",
+          "Dramatic irony",
+          "Foreshadowing"
+        ],
+        answer: 0,
+        explanation: "For example, in 'The Story of an Hour,' Brently Mallard returning alive after being listed as killed is situational irony."
+      },
+      {
+        tag: "Literary Terms",
+        q: "What is 'imagery' in literature?",
+        options: [
+          "Descriptive language that appeals to the five senses (sight, sound, smell, taste, touch)",
+          "The chronological sequence of events in a story",
+          "A reference to a famous historical or mythological figure",
+          "The struggle between the protagonist and antagonist"
+        ],
+        answer: 0,
+        explanation: "Sensory details—like the smell of jasmine or the sound of twittering sparrows—create vivid mental pictures for the reader."
+      },
+      {
+        tag: "Literary Terms",
+        q: "How does 'tone' differ from 'mood'?",
+        options: [
+          "Tone is the author's attitude toward the subject; mood is the emotional atmosphere felt by the reader",
+          "Tone is always humorous; mood is always sad",
+          "Tone applies only to poetry; mood applies only to prose",
+          "Tone is the setting of the story; mood is the plot climax"
+        ],
+        answer: 0,
+        explanation: "An author can write with a satirical or critical tone (like Vonnegut) while creating a chilling or absurd mood for the reader."
+      },
+      {
+        tag: "Literary Terms",
+        q: "Which point of view uses an outside narrator ('he,' 'she,' 'they') who knows the thoughts and feelings of ALL characters?",
+        options: [
+          "Third-person omniscient",
+          "Third-person limited",
+          "First-person",
+          "Second-person"
+        ],
+        answer: 0,
+        explanation: "'Omniscient' means all-knowing; the narrator has access to every character's mind."
+      },
+      {
+        tag: "Literary Terms",
+        q: "Which part of the plot diagram introduces the setting, characters, and basic situation before the main conflict begins?",
+        options: [
+          "Exposition",
+          "Rising action",
+          "Climax",
+          "Falling action"
+        ],
+        answer: 0,
+        explanation: "The exposition lays the foundation of the story before the inciting incident sets the plot in motion."
+      },
+      {
+        tag: "Literary Terms",
+        q: "What is the 'inciting incident' in a story's plot?",
+        options: [
+          "The event that introduces the central conflict and starts the rising action",
+          "The final resolution after all conflicts are settled",
+          "The background description of the historical time period",
+          "The moment the antagonist is defeated"
+        ],
+        answer: 0,
+        explanation: "The inciting incident disrupts the initial status quo and propels the protagonist into the main conflict."
+      },
+      {
+        tag: "Literary Terms",
+        q: "In the indirect characterization acronym T.A.B.L.E.S., what does the letter 'E' stand for?",
+        options: [
+          "Effects on others",
+          "Exposition",
+          "Environment",
+          "Ending"
+        ],
+        answer: 0,
+        explanation: "T.A.B.L.E.S. stands for Thoughts, Actions, Body language, Looks, Effects on others, and Speech."
+      },
+      {
+        tag: "Literary Terms",
+        q: "What is the difference between 'direct characterization' and 'indirect characterization'?",
+        options: [
+          "Direct characterization explicitly tells the reader a character's traits; indirect characterization shows traits through actions, speech, and thoughts",
+          "Direct characterization uses dialogue; indirect characterization uses only narration",
+          "Direct characterization applies only to antagonists; indirect characterization applies only to protagonists",
+          "Direct characterization happens at the climax; indirect characterization happens in the resolution"
+        ],
+        answer: 0,
+        explanation: "Telling vs. showing: saying 'He was cruel' is direct; showing him kick a stray dog is indirect."
+      },
+      {
+        tag: "Essay Structure",
+        q: "What is the correct order of elements in a standard introductory paragraph?",
+        options: [
+          "Hook -> Background/Context -> Thesis Statement",
+          "Thesis Statement -> Hook -> Conclusion",
+          "Evidence -> Citation -> Analysis",
+          "Topic Sentence -> Counterargument -> Hook"
+        ],
+        answer: 0,
+        explanation: "An introduction starts broad with a hook, narrows down with background context, and ends with a specific, arguable thesis."
+      },
+      {
+        tag: "Essay Structure",
+        q: "What is the correct sequence of components inside an analytical body paragraph?",
+        options: [
+          "Topic Sentence -> Contextual Lead-in -> Evidence -> Citation -> Analysis",
+          "Citation -> Topic Sentence -> Hook -> Evidence -> Analysis",
+          "Analysis -> Evidence -> Topic Sentence -> Contextual Lead-in -> Citation",
+          "Hook -> Thesis -> Evidence -> Conclusion -> Citation"
+        ],
+        answer: 0,
+        explanation: "Each body paragraph opens with a claim (topic sentence), introduces the quote's context, presents and cites the quote, and analyzes how it proves the claim."
+      },
+      {
+        tag: "Essay Structure",
+        q: "What is the function of a 'contextual lead-in' before a quotation?",
+        options: [
+          "To orient the reader by explaining who is speaking and what is happening in the story at that moment",
+          "To list the publisher and publication year of the book",
+          "To summarize the entire essay in one sentence",
+          "To replace the parenthetical citation at the end"
+        ],
+        answer: 0,
+        explanation: "A contextual lead-in prevents 'dropped' or 'floating' quotes by smoothly integrating evidence into your own sentence."
+      },
+      {
+        tag: "Essay Structure",
+        q: "Which elements belong in a strong conclusion paragraph?",
+        options: [
+          "Restated thesis (in fresh words), brief synthesis of main points, and a broader final takeaway",
+          "A brand-new body argument with three new quotations",
+          "The hook and title of the work introduced for the first time",
+          "A Works Cited list formatted in alphabetical order"
+        ],
+        answer: 0,
+        explanation: "Conclusions bring closure by revisiting the thesis in new phrasing and leaving the reader with a meaningful final insight."
+      },
+      {
+        tag: "Levels of Questioning",
+        q: "Which question is an example of a Level 1 (Literal) question?",
+        options: [
+          "What color is the bracelet Neda Baba-Levy wears in 'The Shabbat'?",
+          "Why does Satrapi choose to draw Persepolis in black and white?",
+          "How does authoritarian censorship affect young people's identity?",
+          "What does the turquoise bracelet symbolize after the bombing?"
+        ],
+        answer: 0,
+        explanation: "Level 1 questions ask for factual details found directly on the page ('who, what, when, where')."
+      },
+      {
+        tag: "Levels of Questioning",
+        q: "Which question is an example of a Level 2 (Interpretive/Analytical) question?",
+        options: [
+          "How does Doodle's burial of the scarlet ibis foreshadow his own death?",
+          "In what state does 'The Scarlet Ibis' take place?",
+          "Why do human beings often let pride cloud their judgment?",
+          "What is Doodle's birth name?"
+        ],
+        answer: 0,
+        explanation: "Level 2 questions require reading between the lines, analyzing symbols, and making inferences supported by textual evidence."
+      },
+      {
+        tag: "Levels of Questioning",
+        q: "Which question is an example of a Level 3 (Universal/Applied) question?",
+        options: [
+          "When is loyalty to family more important than fitting in with society?",
+          "Where does Jack hide his origami animals in 'The Paper Menagerie'?",
+          "How does Ken Liu use the motif of breathing to develop Jack's mother?",
+          "What language is Jack's mother's hidden letter written in?"
+        ],
+        answer: 0,
+        explanation: "Level 3 questions step outside the text to explore broad, open-ended human themes and real-world dilemmas."
+      },
+      {
+        tag: "MLA Formatting & Citations",
+        q: "Which parenthetical citation is formatted accurately according to MLA rules when the author's name is NOT in the sentence?",
+        options: [
+          "\"He was a disappointment from the start\" (Hurst 2).",
+          "\"He was a disappointment from the start.\" (Hurst, p. 2)",
+          "\"He was a disappointment from the start\" (James Hurst, 2).",
+          "\"He was a disappointment from the start (Hurst 2).\""
+        ],
+        answer: 0,
+        explanation: "In MLA style, put the author's last name and page number with no comma or 'p.', and place the period AFTER the closing parenthesis."
+      },
+      {
+        tag: "MLA Formatting & Citations",
+        q: "If you already mention the author's name in your signal phrase, how should the MLA parenthetical citation appear?",
+        options: [
+          "According to Chopin, Louise felt \"free! Body and soul free!\" (2).",
+          "According to Chopin, Louise felt \"free! Body and soul free!\" (Chopin 2).",
+          "According to Chopin, Louise felt \"free! Body and soul free!\" (page 2).",
+          "According to Chopin, Louise felt \"free! Body and soul free!\" (Chopin, 2)."
+        ],
+        answer: 0,
+        explanation: "When the author is named in the sentence, include ONLY the page number inside the parentheses."
+      },
+      {
+        tag: "MLA Formatting & Citations",
+        q: "How should titles of short stories/book chapters versus full-length books/graphic novels be formatted in MLA style?",
+        options: [
+          "Short stories and chapters go in quotation marks ('Everyday Use'); full books and graphic novels are italicized (Persepolis)",
+          "Both short stories and full books are underlined",
+          "Short stories are italicized; full books go in quotation marks",
+          "Both short stories and full books are written in ALL CAPS"
+        ],
+        answer: 0,
+        explanation: "Shorter works contained inside a larger collection get quotation marks, while standalone major works are italicized."
+      },
+      {
+        tag: "MLA Formatting & Citations",
+        q: "Which sentence follows MLA title capitalization rules?",
+        options: [
+          "We compared 'The Scarlet Ibis' with 'The Paper Menagerie.'",
+          "We compared 'The Scarlet ibis' with 'The paper Menagerie.'",
+          "We compared 'The Story Of An Hour' with 'Everyday Use.'",
+          "We compared 'the Scarlet Ibis' with 'the Paper Menagerie.'"
+        ],
+        answer: 0,
+        explanation: "Capitalize the first and last words and all principal words; keep short articles ('a, an, the'), short prepositions ('of, in, on'), and coordinating conjunctions lowercase unless they begin or end the title."
+      },
+      {
+        tag: "MLA Formatting & Citations",
+        q: "What belongs in the upper-left heading of the first page of an MLA paper?",
+        options: [
+          "Your Name, Teacher's Name, Course Name, and Date (Day Month Year)",
+          "Only the title of the essay centered in bold",
+          "Your Last Name and Page Number",
+          "The school's mailing address and phone number"
+        ],
+        answer: 0,
+        explanation: "The four-line MLA header goes on the top left of page 1 only, while 'Last Name #' goes in the top-right running header on every page."
+      },
+      {
+        tag: "Commonly Confused Words I",
+        q: "Which sentence uses 'affect' and 'effect' correctly?",
+        options: [
+          "Skipping breakfast can negatively affect your concentration, leading to a noticeable effect on your test score.",
+          "Skipping breakfast can negatively effect your concentration, leading to a noticeable affect on your test score.",
+          "The new rule will have a positive affect on students, even if it doesn't effect teachers.",
+          "How did the rainy weather effect your mood today?"
+        ],
+        answer: 0,
+        explanation: "'Affect' is usually a verb meaning to influence; 'effect' is usually a noun meaning a result."
+      },
+      {
+        tag: "Commonly Confused Words I",
+        q: "Select the option that accurately fills in the blanks:\n\n'_____ planning to review _____ notes before _____ time to take the final.'",
+        options: [
+          "They're / their / it's",
+          "Their / there / its",
+          "There / they're / it's",
+          "They're / there / its"
+        ],
+        answer: 0,
+        explanation: "'They're' = they are; 'their' = possessive pronoun; 'it's' = it is."
+      },
+      {
+        tag: "Commonly Confused Words I",
+        q: "Which sentence uses 'then' and 'than' properly?",
+        options: [
+          "She finished her essay faster than expected, and then she double-checked every citation.",
+          "She finished her essay faster then expected, and than she double-checked every citation.",
+          "I would rather study in the morning then stay up past midnight.",
+          "First read the passage carefully, than answer all four questions."
+        ],
+        answer: 0,
+        explanation: "Use 'than' for comparisons and 'then' for time or sequence."
+      },
+      {
+        tag: "Commonly Confused Words II",
+        q: "Which sentence uses 'accept' and 'except' correctly?",
+        options: [
+          "Everyone except Marcus was willing to accept the group's final decision.",
+          "Everyone accept Marcus was willing to except the group's final decision.",
+          "Please except my apology for arriving late to class.",
+          "All students passed the exam accept two."
+        ],
+        answer: 0,
+        explanation: "'Except' means excluding; 'accept' means to receive or agree to."
+      },
+      {
+        tag: "Commonly Confused Words II",
+        q: "Which sentence uses 'principal' and 'principle' correctly?",
+        options: [
+          "The school principal praised students who stood by their moral principles.",
+          "The school principle praised students who stood by their moral principals.",
+          "Honesty is the most important principal in our classroom.",
+          "Our high school principle announced the exam schedule."
+        ],
+        answer: 0,
+        explanation: "'Principal' refers to a school leader or main element ('pal' = person); 'principle' is a fundamental rule or belief."
+      },
+      {
+        tag: "Commonly Confused Words II",
+        q: "Select the sentence with zero errors in 'your/you're' and 'to/too/two':",
+        options: [
+          "If you're bringing two pencils to the exam, make sure your backup pencil is sharpened too.",
+          "If your bringing too pencils to the exam, make sure you're backup pencil is sharpened to.",
+          "If you're bringing to pencils too the exam, make sure your backup pencil is sharpened two.",
+          "If your bringing two pencils too the exam, make sure you're backup pencil is sharpened."
+        ],
+        answer: 0,
+        explanation: "'You're' = you are; 'two' = number 2; 'to' = preposition; 'too' = also/excessively."
+      },
+      {
+        tag: "Commonly Confused Words III",
+        q: "Which sentence correctly distinguishes between 'whose' and 'who's'?",
+        options: [
+          "Whose backpack is sitting by the door, and who's going to claim it before class starts?",
+          "Who's backpack is sitting by the door, and whose going to claim it before class starts?",
+          "Do you know who's notebook was left on the desk?",
+          "Whose planning to attend the afternoon study session?"
+        ],
+        answer: 0,
+        explanation: "'Whose' shows possession; 'who's' is the contraction for 'who is' or 'who has.'"
+      },
+      {
+        tag: "Commonly Confused Words III",
+        q: "Which sentence uses 'passed' and 'past' accurately?",
+        options: [
+          "As we walked past the library, Maya told me she had passed her driving test.",
+          "As we walked passed the library, Maya told me she had past her driving test.",
+          "In the passed few weeks, we have reviewed five short stories.",
+          "He past the ball to his teammate right before the buzzer."
+        ],
+        answer: 0,
+        explanation: "'Passed' is the past-tense verb of 'pass'; 'past' refers to a previous time or movement beyond a point."
+      },
+      {
+        tag: "Commonly Confused Words III",
+        q: "Which sentence uses 'lose' and 'loose' correctly?",
+        options: [
+          "If you don't tighten that loose knot, you might lose your keys on the hike.",
+          "If you don't tighten that lose knot, you might loose your keys on the hike.",
+          "We cannot afford to loose another game this season.",
+          "My shoelace came lose during gym class."
+        ],
+        answer: 0,
+        explanation: "'Loose' (adjective) means not tight; 'lose' (verb) means to misplace or fail to win."
+      },
+      {
+        tag: "Components of a Sentence",
+        q: "Identify the grammatical structure of the words below:\n\n'Because the rain poured down relentlessly throughout the afternoon.'",
+        options: [
+          "Dependent clause (sentence fragment)",
+          "Independent clause (complete sentence)",
+          "Compound sentence",
+          "Comma splice"
+        ],
+        answer: 0,
+        explanation: "Starting a clause with a subordinating conjunction ('Because') makes it dependent—it cannot stand alone as a complete sentence."
+      },
+      {
+        tag: "Components of a Sentence",
+        q: "Which of the following is a 'comma splice'?",
+        options: [
+          "Marji packed her suitcase, her parents stood crying at the airport gate.",
+          "Marji packed her suitcase, and her parents stood crying at the airport gate.",
+          "While Marji packed her suitcase, her parents stood crying at the airport gate.",
+          "Marji packed her suitcase; her parents stood crying at the airport gate."
+        ],
+        answer: 0,
+        explanation: "Joining two independent clauses with ONLY a comma (without a coordinating conjunction) creates a comma splice."
+      },
+      {
+        tag: "Components of a Sentence",
+        q: "Which punctuation mark can properly join two closely related independent clauses without a coordinating conjunction?",
+        options: [
+          "A semicolon (;)",
+          "A single comma (,)",
+          "An apostrophe (')",
+          "A hyphen (-)"
+        ],
+        answer: 0,
+        explanation: "A semicolon links two complete sentences that share a closely connected idea."
+      },
+      {
+        tag: "Parallel Structure",
+        q: "Which sentence demonstrates correct parallel structure?",
+        options: [
+          "Effective studying requires reviewing notes, creating flashcards, and taking practice tests.",
+          "Effective studying requires reviewing notes, creating flashcards, and to take practice tests.",
+          "Effective studying requires to review notes, creating flashcards, and taking practice tests.",
+          "Effective studying requires reviewing notes, create flashcards, and taking practice tests."
+        ],
+        answer: 0,
+        explanation: "All three items in the list match in grammatical form as gerund (-ing) phrases."
+      },
+      {
+        tag: "Parallel Structure",
+        q: "How should the sentence below be revised to fix faulty parallelism?\n\n'Mama is hardworking, practical, and shows deep love for Maggie.'",
+        options: [
+          "Change 'shows deep love for Maggie' to 'loving toward Maggie'",
+          "Change 'hardworking' to 'works hard'",
+          "Change 'practical' to 'has practicality'",
+          "Remove the comma after 'practical'"
+        ],
+        answer: 0,
+        explanation: "Matching all three items as adjectives ('hardworking, practical, and loving') creates clean parallel structure."
+      },
+      {
+        tag: "Parallel Structure",
+        q: "Which sentence uses correlative conjunctions ('not only... but also') with proper parallel structure?",
+        options: [
+          "The final exam tests not only your memory of plot details but also your mastery of grammar.",
+          "The final exam tests not only your memory of plot details but also how well you know grammar.",
+          "The final exam not only tests your memory of plot details but also your mastery of grammar.",
+          "The final exam tests not only remembering plot details but also your mastery of grammar."
+        ],
+        answer: 0,
+        explanation: "The grammatical structures immediately following 'not only' ('your memory...') and 'but also' ('your mastery...') match as noun phrases."
+      },
+      {
+        tag: "Modifiers",
+        q: "Read the sentence below:\n\n'Running frantically through the rain, the lightning flashed right above Doodle.'\n\nWhat is the grammatical error in this sentence?",
+        options: [
+          "Dangling modifier (it sounds like the lightning was running through the rain)",
+          "Faulty parallelism",
+          "Incorrect apostrophe usage",
+          "Passive voice"
+        ],
+        answer: 0,
+        explanation: "An introductory participial phrase must be immediately followed by the noun performing the action (e.g., 'Running frantically through the rain, Doodle saw lightning flash...')."
+      },
+      {
+        tag: "Modifiers",
+        q: "Which revision best fixes the misplaced modifier in the sentence below?\n\n'The student handed a wrinkled essay to the teacher covered in coffee stains.'",
+        options: [
+          "The student handed a wrinkled essay covered in coffee stains to the teacher.",
+          "Covered in coffee stains, the teacher received a wrinkled essay from the student.",
+          "The student covered in coffee stains handed a wrinkled essay to the teacher.",
+          "To the teacher covered in coffee stains, the student handed a wrinkled essay."
+        ],
+        answer: 0,
+        explanation: "Placing 'covered in coffee stains' directly next to 'essay' clarifies that the paper—not the teacher—had coffee stains."
+      },
+      {
+        tag: "Modifiers",
+        q: "Which sentence places its modifier clearly and accurately?",
+        options: [
+          "Having finished all 150 practice questions, Zainab finally closed her laptop.",
+          "Having finished all 150 practice questions, the laptop was finally closed by Zainab.",
+          "Zainab only studied for thirty minutes yesterday before sleeping.",
+          "Broken into tiny pieces, Jack picked up the paper tiger."
+        ],
+        answer: 0,
+        explanation: "Zainab is the one who finished the questions, so 'Zainab' directly follows the introductory phrase."
+      },
+      {
+        tag: "Transitions",
+        q: "Choose the transition word that best signals contrast:\n\n'Dee claims to value her African heritage; _____, she treats her own grandmother's handmade quilts as mere wall decorations.'",
+        options: [
+          "nevertheless",
+          "furthermore",
+          "consequently",
+          "for instance"
+        ],
+        answer: 0,
+        explanation: "'Nevertheless' (like 'however') highlights the contradiction between Dee's words and her actions."
+      },
+      {
+        tag: "Transitions",
+        q: "Choose the transition that best shows cause and effect:\n\n'George Bergeron must wear a heavy bag of birdshot around his neck. _____, he moves slowly and tires easily.'",
+        options: [
+          "Consequently",
+          "On the other hand",
+          "Similarly",
+          "In contrast"
+        ],
+        answer: 0,
+        explanation: "'Consequently' (or 'As a result') connects the cause (wearing heavy weights) to its direct physical effect."
+      },
+      {
+        tag: "Transitions",
+        q: "Choose the transition that best adds a supporting point:\n\n'Marji's parents risk danger by smuggling Western posters from Turkey. _____, they throw secret parties to keep their spirits alive during the war.'",
+        options: [
+          "Furthermore",
+          "Conversely",
+          "Otherwise",
+          "Instead"
+        ],
+        answer: 0,
+        explanation: "'Furthermore' (or 'Moreover') adds another example supporting the same idea of quiet resistance."
+      },
+      {
+        tag: "Active & Passive Voice",
+        q: "Which sentence is written in the ACTIVE voice?",
+        options: [
+          "Marjane Satrapi illustrated Persepolis in stark black and white.",
+          "Persepolis was illustrated in stark black and white by Marjane Satrapi.",
+          "The bread swan was carved by Uncle Anoosh during his imprisonment.",
+          "The quilts were snatched from Dee's hands by Mama."
+        ],
+        answer: 0,
+        explanation: "In active voice, the subject ('Marjane Satrapi') performs the action ('illustrated') directly."
+      },
+      {
+        tag: "Active & Passive Voice",
+        q: "Which revision converts the passive sentence below into the ACTIVE voice while keeping the past tense?\n\n'The plastic keys to paradise were distributed to poor boys by school officials.'",
+        options: [
+          "School officials distributed the plastic keys to paradise to poor boys.",
+          "School officials distribute the plastic keys to paradise to poor boys.",
+          "The plastic keys to paradise had been distributed by school officials.",
+          "Poor boys were given the plastic keys to paradise."
+        ],
+        answer: 0,
+        explanation: "'School officials' becomes the active subject performing the past-tense verb 'distributed.'"
+      },
+      {
+        tag: "Active & Passive Voice",
+        q: "How can you quickly spot a verb written in the passive voice?",
+        options: [
+          "It combines a form of 'to be' (was, were, is, been) with a past participle, often followed by 'by [doer]'",
+          "It always ends in '-ing' and comes at the beginning of a sentence",
+          "It always uses a semicolon instead of a period",
+          "It never includes a direct object or prepositional phrase"
+        ],
+        answer: 0,
+        explanation: "For example, 'was folded by Jack's mother' uses 'was' + past participle ('folded') while putting the receiver of the action first."
+      },
+      {
+        tag: "10 Basic Expectations",
+        q: "Which sentence uses proper capitalization for proper nouns and academic subjects?",
+        options: [
+          "Next Tuesday, I am taking my English 1 final exam with Ms. Lopez.",
+          "Next tuesday, I am taking my english 1 final exam with ms. Lopez.",
+          "Next Tuesday, I am taking my History and Science Exams.",
+          "Next Tuesday, I am taking my English 1 Final Exam in Room 204 during First Period."
+        ],
+        answer: 0,
+        explanation: "Days of the week, specific numbered courses ('English 1'), and titles with names ('Ms. Lopez') are capitalized, while general words like 'final exam' stay lowercase."
+      },
+      {
+        tag: "10 Basic Expectations",
+        q: "Which sentence uses commas, apostrophes, and subject-verb agreement with zero errors?",
+        options: [
+          "Neither the students nor the teacher was surprised when the bell rang, so everyone packed up quietly.",
+          "Neither the students nor the teacher were surprised when the bell rang so everyone packed up quietly.",
+          "Neither the students' nor the teacher was surprised when the bell rang, so everyone packed up quietly.",
+          "Neither the students nor the teacher was surprised, when the bell rang so everyone packed up quietly."
+        ],
+        answer: 0,
+        explanation: "With 'neither... nor,' the verb agrees with the closer subject ('teacher' -> 'was'), and a comma precedes the coordinating conjunction 'so' joining two independent clauses."
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    const userAnswers = new Array(questions.length).fill(null);
+
+    function renderQuestion() {
+      const item = questions[current];
+      document.getElementById("q-tag").textContent = item.tag;
+      document.getElementById("q-text").textContent = `${current + 1}. ${item.q}`;
+      document.getElementById("stats").textContent = `Question ${current + 1} of ${questions.length} | Score: ${score}`;
+      document.getElementById("progress").style.width = `${((current + 1) / questions.length) * 100}%`;
+
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      const rationaleDiv = document.getElementById("rationale");
+      rationaleDiv.style.display = "none";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = () => selectOption(idx);
+
+        if (userAnswers[current] !== null) {
+          btn.disabled = true;
+          if (idx === item.answer) btn.classList.add("correct");
+          if (idx === userAnswers[current] && idx !== item.answer) btn.classList.add("wrong");
+        }
+        optionsDiv.appendChild(btn);
+      });
+
+      if (userAnswers[current] !== null) {
+        rationaleDiv.textContent = `Explanation: ${item.explanation}`;
+        rationaleDiv.style.display = "block";
+      }
+
+      document.getElementById("prev-btn").disabled = current === 0;
+      document.getElementById("next-btn").textContent = current === questions.length - 1 ? "Restart Exam" : "Next Question";
+    }
+
+    function selectOption(selectedIdx) {
+      if (userAnswers[current] !== null) return;
+      userAnswers[current] = selectedIdx;
+      if (selectedIdx === questions[current].answer) score++;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        current = 0;
+        score = 0;
+        userAnswers.fill(null);
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
